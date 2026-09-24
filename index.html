@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Achoapp - La Guía Definitiva de la Región de Murcia</title>
-    <meta name="description" content="Directorio interactivo de municipios, playas, gastronomía y servicios en tiempo real de la Región de Murcia.">
+    <meta name="description" content="Guía interactiva de playas, gastronomía, fiestas y servicios de la Región de Murcia.">
     
     <style>
         /* =========================================
@@ -23,7 +23,6 @@
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
             --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
             --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
-            --modal-overlay: rgba(0, 0, 0, 0.5);
         }
 
         :root[data-theme="dark"] {
@@ -39,7 +38,6 @@
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
             --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.4);
             --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.5);
-            --modal-overlay: rgba(0, 0, 0, 0.8);
         }
 
         /* =========================================
@@ -62,7 +60,6 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Scrollbar personalizada */
         ::-webkit-scrollbar { width: 10px; }
         ::-webkit-scrollbar-track { background: var(--bg-base); }
         ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 5px; }
@@ -130,7 +127,6 @@
 
         nav a:hover { color: var(--primary); }
 
-        /* Theme Toggle Button */
         .theme-toggle {
             background: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
@@ -161,17 +157,17 @@
             padding: 3rem 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 5rem;
+            gap: 4rem;
         }
 
         .section-header {
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             color: var(--text-main);
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             display: inline-block;
             position: relative;
         }
@@ -189,7 +185,7 @@
 
         .section-desc {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1rem;
             line-height: 1.6;
             max-width: 800px;
         }
@@ -201,39 +197,40 @@
             background: linear-gradient(135deg, var(--bg-surface) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border-color);
             border-radius: 1.5rem;
-            padding: 6rem 2rem;
+            padding: 4rem 2rem;
             text-align: center;
             box-shadow: var(--shadow-md);
         }
 
         .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
             letter-spacing: -1px;
         }
 
         .hero h1 span { color: var(--primary); }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
             max-width: 700px;
-            margin: 0 auto 2.5rem auto;
-            line-height: 1.7;
+            margin: 0 auto 2rem auto;
+            line-height: 1.6;
         }
 
         .btn-main {
             background-color: var(--primary);
             color: #fff;
-            padding: 1rem 2.5rem;
+            padding: 0.85rem 2rem;
             border-radius: 0.5rem;
             text-decoration: none;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1rem;
             transition: all 0.2s;
             border: none;
             cursor: pointer;
             box-shadow: var(--shadow-sm);
+            display: inline-block;
         }
 
         .btn-main:hover {
@@ -243,295 +240,124 @@
         }
 
         /* =========================================
-            MUNICIPIOS Y BUSCADOR INTERACTIVO
+            ENLACES DE SERVICIOS
         ========================================= */
-        .search-container {
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1.2rem 1.5rem;
-            font-size: 1.1rem;
-            border: 2px solid var(--border-color);
-            border-radius: 1rem;
-            background-color: var(--bg-surface);
-            color: var(--text-main);
-            transition: border-color 0.3s;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .municipios-grid {
+        .services-links-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
-        .municipio-card {
+        .service-link-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: 1rem;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.2s;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.2s ease;
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
         }
 
-        .municipio-card:hover {
+        .service-link-card:hover {
             border-color: var(--primary);
             transform: translateY(-4px);
             box-shadow: var(--shadow-md);
         }
 
-        .municipio-img-container {
+        .service-icon {
+            font-size: 3rem;
+        }
+
+        .service-link-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .service-link-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+            CARDS (Fiestas, Gastro, Naturaleza)
+        ========================================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .info-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .card-img-container {
             width: 100%;
-            height: 150px;
+            height: 90px;
             overflow: hidden;
             background-color: var(--bg-surface-alt);
             position: relative;
         }
 
-        .municipio-img {
+        .card-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.4s ease;
         }
 
-        .municipio-card:hover .municipio-img {
+        .info-card:hover .card-img {
             transform: scale(1.05);
         }
 
-        .municipio-info {
-            padding: 1.25rem;
-            text-align: center;
+        .card-text {
+            padding: 1rem;
             flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
         }
 
-        .municipio-name {
-            font-weight: 700;
-            font-size: 1.1rem;
+        .card-text h3 {
             color: var(--text-main);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
         }
 
-        .municipio-comarca {
+        .card-text p {
+            color: var(--text-muted);
             font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 0.4rem;
+            line-height: 1.5;
         }
-
-        .hidden { display: none !important; }
-
-        /* =========================================
-            MODAL (POP-UP)
-        ========================================= */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: var(--modal-overlay);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-            padding: 1rem;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-content {
-            background: var(--bg-surface);
-            width: 100%;
-            max-width: 600px;
-            border-radius: 1rem;
-            overflow: hidden;
-            position: relative;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border-color);
-        }
-
-        .modal-overlay.active .modal-content {
-            transform: translateY(0);
-        }
-
-        .modal-img-container {
-            width: 100%;
-            height: 220px;
-            position: relative;
-        }
-
-        .modal-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 1rem;
-            right: 1.2rem;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: #ffffff;
-            background: rgba(0, 0, 0, 0.6);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: none;
-            transition: background 0.2s;
-            z-index: 10;
-        }
-        
-        .close-modal:hover { background: rgba(0, 0, 0, 0.8); }
-
-        .modal-body-container {
-            padding: 2rem;
-        }
-
-        .modal-header {
-            margin-bottom: 1.2rem;
-            border-bottom: 2px solid var(--primary-light);
-            padding-bottom: 0.8rem;
-        }
-
-        .modal-header h2 { color: var(--primary); font-size: 2rem; }
-        
-        .modal-body p {
-            margin-bottom: 0.8rem;
-            line-height: 1.6;
-            color: var(--text-muted);
-        }
-
-        .modal-body strong { color: var(--text-main); }
-
-        /* =========================================
-            CARDS (Gastro, Cultura, Fiestas)
-        ========================================= */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .info-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 1rem;
-            overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary);
-        }
-
-        .card-emoji {
-            height: 120px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            background: var(--bg-surface-alt);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .card-text { padding: 1.5rem; }
-        .card-text h3 { color: var(--text-main); font-size: 1.3rem; margin-bottom: 0.75rem; }
-        .card-text p { color: var(--text-muted); line-height: 1.6; }
-
-        /* =========================================
-            PANEL DE SERVICIOS (IFRAMES / APIS)
-        ========================================= */
-        .dashboard-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .dashboard-panel {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-md);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .dashboard-panel h3 {
-            color: var(--text-main);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .service-frame {
-            width: 100%;
-            height: 500px;
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-            background: var(--bg-surface-alt);
-        }
-
-        .api-mock-container {
-            flex: 1;
-            background: var(--bg-surface-alt);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            border: 1px solid var(--border-color);
-            overflow-y: auto;
-            max-height: 500px;
-        }
-
-        .bus-route {
-            background: var(--bg-surface);
-            padding: 1rem;
-            border-radius: 0.5rem;
-            margin-bottom: 0.5rem;
-            border-left: 4px solid var(--primary);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .bus-route strong { color: var(--text-main); display: block; font-size: 1.1rem;}
-        .bus-route span { color: var(--text-muted); font-size: 0.9rem; }
-        .bus-time { float: right; font-weight: bold; color: var(--primary); }
 
         /* =========================================
             RESPONSIVE
         ========================================= */
-        @media (max-width: 900px) {
-            .dashboard-container { grid-template-columns: 1fr; }
-        }
         @media (max-width: 768px) {
             header { flex-direction: column; gap: 1rem; }
             nav ul { flex-wrap: wrap; justify-content: center; }
-            .hero h1 { font-size: 2.5rem; }
-            main { padding: 2rem 1rem; gap: 3.5rem; }
+            .hero h1 { font-size: 2.2rem; }
+            main { padding: 2rem 1rem; gap: 3rem; }
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
         }
     </style>
 </head>
@@ -546,8 +372,7 @@
         </div>
         <nav>
             <ul>
-                <li><a href="#municipios">Municipios</a></li>
-                <li><a href="#servicios">Servicios y API</a></li>
+                <li><a href="#servicios">Servicios</a></li>
                 <li><a href="#gastronomia">Gastronomía</a></li>
                 <li><a href="#fiestas">Fiestas</a></li>
                 <li><a href="#naturaleza">Naturaleza</a></li>
@@ -562,48 +387,31 @@
         <!-- HERO -->
         <section class="hero">
             <h1>Descubre la <span>Región de Murcia</span></h1>
-            <p>Directorio interactivo, monitorización de transporte en tiempo real, gastronomía, fiestas y herramientas útiles para los ciudadanos de la Región.</p>
-            <a href="#municipios" class="btn-main">Explorar Directorio</a>
+            <p>Accesos a transporte y servicios, gastronomía, fiestas y parajes naturales de la Región.</p>
+            <a href="#servicios" class="btn-main">Explorar Servicios</a>
         </section>
 
-        <!-- BUSCADOR DE MUNICIPIOS -->
-        <section id="municipios">
-            <div class="section-header">
-                <h2 class="section-title">Los 45 Municipios</h2>
-                <p class="section-desc">Utiliza el buscador en tiempo real para filtrar entre todas las localidades de la Región. Haz clic en cualquiera para ver su información detallada y fotografía.</p>
-            </div>
-            
-            <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar municipio (ej. Murcia, Cartagena, Cieza...)">
-            </div>
-
-            <!-- El grid se rellenará con JavaScript -->
-            <div class="municipios-grid" id="municipiosGrid"></div>
-        </section>
-
-        <!-- PANEL DE SERVICIOS (Integraciones y APIs) -->
+        <!-- SECCIÓN DE SERVICIOS -->
         <section id="servicios">
             <div class="section-header">
-                <h2 class="section-title">Panel de Servicios Locales</h2>
-                <p class="section-desc">Herramientas integradas para consulta en tiempo real. Transporte público y precios de carburante en la red de estaciones.</p>
+                <h2 class="section-title">Servicios Destacados</h2>
+                <p class="section-desc">Accede a las herramientas externas de consulta de movilidad y carburantes.</p>
             </div>
 
-            <div class="dashboard-container">
-                <!-- Módulo Transporte (Mock API Moovit) -->
-                <div class="dashboard-panel">
-                    <h3>🚌 Monitor de Tránsito (Moovit API Data)</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Próximas llegadas estimadas en nodos principales.</p>
-                    <div class="api-mock-container" id="transitBoard">
-                        <!-- Generado por JS -->
-                    </div>
-                </div>
+            <div class="services-links-grid">
+                <a href="https://laverdaderahistoria.github.io/Gasolineras/" target="_blank" rel="noopener noreferrer" class="service-link-card">
+                    <div class="service-icon">⛽</div>
+                    <h3>Radar de Gasolineras</h3>
+                    <p>Consulta los precios actualizados de carburante en las estaciones de servicio.</p>
+                    <span class="btn-main">Ir a la Web</span>
+                </a>
 
-                <!-- Módulo Gasolineras -->
-                <div class="dashboard-panel">
-                    <h3>⛽ Radar de Gasolineras (GitHub Pages)</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Consulta interactiva de precios de combustible.</p>
-                    <iframe class="service-frame" src="https://laverdaderahistoria.github.io/Gasolineras" title="App Gasolineras Murcia"></iframe>
-                </div>
+                <a href="https://laverdaderahistoria.github.io/Bus/" target="_blank" rel="noopener noreferrer" class="service-link-card">
+                    <div class="service-icon">🚌</div>
+                    <h3>Líneas de Autobús</h3>
+                    <p>Horarios, rutas y monitor de tránsito en la red de autobuses de Murcia.</p>
+                    <span class="btn-main">Ir a la Web</span>
+                </a>
             </div>
         </section>
 
@@ -615,24 +423,30 @@
             </div>
             <div class="cards-grid">
                 <div class="info-card">
-                    <div class="card-emoji">🔥</div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Entierro de la Sardina" class="card-img" loading="lazy">
+                    </div>
                     <div class="card-text">
                         <h3>Entierro de la Sardina</h3>
-                        <p>Desfile carnavalesco y mitológico que culmina las Fiestas de Primavera en Murcia capital. Fuego, carrozas y miles de juguetes repartidos.</p>
+                        <p>Desfile carnavalesco y mitológico que culmina las Fiestas de Primavera en Murcia capital.</p>
                     </div>
                 </div>
                 <div class="info-card">
-                    <div class="card-emoji">🐎</div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=600&q=80" alt="Caballos del Vino" class="card-img" loading="lazy">
+                    </div>
                     <div class="card-text">
                         <h3>Caballos del Vino</h3>
-                        <p>Celebrada en Caravaca de la Cruz. Una carrera espectacular y vibrante donde los caballos, lujosamente enjaezados, suben al castillo rompiendo la multitud.</p>
+                        <p>Celebrada en Caravaca de la Cruz. Una carrera espectacular donde los caballos enjaezados suben al castillo.</p>
                     </div>
                 </div>
                 <div class="info-card">
-                    <div class="card-emoji">⚔️</div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" alt="Carthagineses y Romanos" class="card-img" loading="lazy">
+                    </div>
                     <div class="card-text">
                         <h3>Carthagineses y Romanos</h3>
-                        <p>Cartagena revive su historia antigua cada septiembre. Batallas históricas, desembarcos y un campamento festero que recrea la Segunda Guerra Púnica.</p>
+                        <p>Cartagena revive su historia antigua cada septiembre con batallas históricas y desembarcos.</p>
                     </div>
                 </div>
             </div>
@@ -645,10 +459,42 @@
                 <p class="section-desc">Un recetario influenciado por la huerta, el mar y las montañas del interior.</p>
             </div>
             <div class="cards-grid">
-                <div class="info-card"><div class="card-emoji">🥘</div><div class="card-text"><h3>Caldero del Mar Menor</h3><p>Arroz elaborado con caldo de pescado de roca, ñoras y ajo. Servido tradicionalmente con alioli.</p></div></div>
-                <div class="info-card"><div class="card-emoji">🥧</div><div class="card-text"><h3>Pastel de Carne</h3><p>Auténtica obra de ingeniería culinaria en hojaldre, relleno de carne, huevo duro, chorizo y especias.</p></div></div>
-                <div class="info-card"><div class="card-emoji">🥖</div><div class="card-text"><h3>Marinera</h3><p>Rosquilla crujiente con ensaladilla rusa y una anchoa encima. El aperitivo indiscutible en cualquier terraza.</p></div></div>
-                <div class="info-card"><div class="card-emoji">🍋</div><div class="card-text"><h3>Paparajote</h3><p>Hoja de limonero (que no se come) recubierta de una masa frita espolvoreada con azúcar y canela.</p></div></div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" alt="Caldero" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Caldero del Mar Menor</h3>
+                        <p>Arroz elaborado con caldo de pescado de roca, ñoras y ajo. Servido con alioli.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1628102491629-778571d893a3?auto=format&fit=crop&w=600&q=80" alt="Pastel de Carne" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Pastel de Carne</h3>
+                        <p>Hojaldre relleno de carne, huevo duro, chorizo y especias tradicionales.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=600&q=80" alt="Marinera" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Marinera</h3>
+                        <p>Rosquilla crujiente con ensaladilla rusa y una anchoa encima. El aperitivo clásico.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Paparajote" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Paparajote</h3>
+                        <p>Hoja de limonero recubierta de una masa frita espolvoreada con azúcar y canela.</p>
+                    </div>
+                </div>
             </div>
         </section>
         
@@ -659,151 +505,40 @@
                 <p class="section-desc">Descubre los parajes naturales protegidos, pozas de agua y montañas de la Región.</p>
             </div>
             <div class="cards-grid">
-                <div class="info-card"><div class="card-emoji">🌲</div><div class="card-text"><h3>Sierra Espuña</h3><p>El gran pulmón verde de la Región. Bosques densos, pozos de nieve históricos y rutas de senderismo y escalada espectaculares.</p></div></div>
-                <div class="info-card"><div class="card-emoji">💧</div><div class="card-text"><h3>Salto del Usero</h3><p>Ubicado en Bullas, es un paraje natural de gran belleza con pozas de agua cristalina formadas por el cauce del río Mula.</p></div></div>
-                <div class="info-card"><div class="card-emoji">🏜️</div><div class="card-text"><h3>Erosiones de Bolnuevo</h3><p>Conocidas como la "Ciudad Encantada de Mazarrón", son formaciones de arenisca talladas por el viento y el agua frente al mar.</p></div></div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" alt="Sierra Espuña" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Sierra Espuña</h3>
+                        <p>El gran pulmón verde con densos bosques, pozos de nieve históricos y rutas de senderismo.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Salto del Usero" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Salto del Usero</h3>
+                        <p>Paraje natural en Bullas con pozas de agua cristalina formadas por el río Mula.</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Erosiones de Bolnuevo" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-text">
+                        <h3>Erosiones de Bolnuevo</h3>
+                        <p>Formaciones de arenisca talladas por el viento frente a las playas de Mazarrón.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- MODAL ESTRUCTURA -->
-    <div class="modal-overlay" id="municipioModal">
-        <div class="modal-content">
-            <button class="close-modal" id="closeModal">&times;</button>
-            <div class="modal-img-container">
-                <img id="modalImg" src="" alt="" class="modal-img">
-            </div>
-            <div class="modal-body-container">
-                <div class="modal-header">
-                    <h2 id="modalTitle">Nombre del Municipio</h2>
-                    <p id="modalComarca" style="color: var(--text-muted); font-weight: 600; margin-top: 0.3rem;"></p>
-                </div>
-                <div class="modal-body">
-                    <p><strong>Población aprox:</strong> <span id="modalPoblacion"></span> habitantes.</p>
-                    <p><strong>Lugar de interés:</strong> <span id="modalMonumento"></span></p>
-                    <p><strong>Descripción:</strong> <span id="modalDesc"></span></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT: LÓGICA DE LA APLICACIÓN -->
+    <!-- JAVASCRIPT (SÓLO MODO OSCURO) -->
     <script>
-        // 1. BASE DE DATOS DE LOS 45 MUNICIPIOS CON FOTOS REALES (Unsplash)
-        const municipiosData = [
-            { nombre: "Abanilla", comarca: "Comarca Oriental", poblacion: "6.000", monumento: "El Río Chícamo", desc: "Conocida como la 'Palestina Murciana' por sus paisajes áridos y palmerales.", foto: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Abarán", comarca: "Valle de Ricote", poblacion: "13.000", monumento: "Ruta de las Norias", desc: "Famosa por sus espectaculares norias de agua tradicionales que aún funcionan.", foto: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Águilas", comarca: "Alto Guadalentín", poblacion: "36.000", monumento: "Castillo de San Juan de las Águilas", desc: "Ciudad costera famosa por sus carnavales y playas vírgenes.", foto: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Albudeite", comarca: "Río Mula", poblacion: "1.300", monumento: "Iglesia de Ntra. Sra. de los Remedios", desc: "Pequeño municipio atravesado por el río Mula, de origen islámico.", foto: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Alcantarilla", comarca: "Huerta de Murcia", poblacion: "42.000", monumento: "Museo de la Huerta (Rueda)", desc: "Municipio independiente rodeado totalmente por el término municipal de Murcia.", foto: "https://images.unsplash.com/photo-1523741543316-beb7fc702321?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Los Alcázares", comarca: "Mar Menor", poblacion: "17.000", monumento: "Balneario de la Encarnación", desc: "Pueblo costero histórico a orillas del Mar Menor, cuna de la hidroaviación española.", foto: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Aledo", comarca: "Bajo Guadalentín", poblacion: "1.100", monumento: "Torre del Homenaje (La Calahorra)", desc: "Villa medieval amurallada situada en lo alto de un cerro rocoso.", foto: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Alguazas", comarca: "Vega Media", poblacion: "9.900", monumento: "Torre de los Moros", desc: "Localidad situada entre los ríos Segura y Mula.", foto: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Alhama de Murcia", comarca: "Bajo Guadalentín", poblacion: "22.000", monumento: "Baños Romanos", desc: "A los pies de Sierra Espuña, rica en historia termal.", foto: "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Archena", comarca: "Valle de Ricote", poblacion: "19.000", monumento: "Balneario de Archena", desc: "Destino termal por excelencia desde la época romana.", foto: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Beniel", comarca: "Huerta de Murcia", poblacion: "11.000", monumento: "Los Mojones del Reino", desc: "Frontera histórica entre los reinos de Castilla y Aragón.", foto: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Blanca", comarca: "Valle de Ricote", poblacion: "6.600", monumento: "Castillo de Blanca", desc: "Corazón del Valle de Ricote, ideal para descensos en balsa por el río.", foto: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Bullas", comarca: "Noroeste", poblacion: "11.500", monumento: "Salto del Usero", desc: "Tierra de vinos con Denominación de Origen propia.", foto: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Calasparra", comarca: "Noroeste", poblacion: "10.000", monumento: "Santuario Virgen de la Esperanza", desc: "Mundialmente conocida por su arroz con Denominación de Origen, excavado en la roca.", foto: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Campos del Río", comarca: "Río Mula", poblacion: "2.000", monumento: "Iglesia de San Juan Bautista", desc: "Tranquilo municipio rodeado de barrancos y badlands.", foto: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Caravaca de la Cruz", comarca: "Noroeste", poblacion: "25.000", monumento: "Santuario de la Vera Cruz", desc: "Ciudad Santa de la cristiandad, famosa por los Caballos del Vino.", foto: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Cartagena", comarca: "Campo de Cartagena", poblacion: "216.000", monumento: "Teatro Romano", desc: "Puerto milenario, capital legislativa de la Región y joya arqueológica.", foto: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Cehegín", comarca: "Noroeste", poblacion: "14.000", monumento: "Casco Antiguo y Begastri", desc: "Posee uno de los cascos antiguos más impresionantes y señoriales de la Región.", foto: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Ceutí", comarca: "Vega Media", poblacion: "12.000", monumento: "Museo al Aire Libre", desc: "Conocida por su apuesta cultural y esculturas en las calles.", foto: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Cieza", comarca: "Vega Alta", poblacion: "35.000", monumento: "Medina Siyâsa", desc: "Famosa por la floración de sus frutales en primavera y el melocotón.", foto: "https://images.unsplash.com/photo-1522748950216-653c07659da4?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Fortuna", comarca: "Comarca Oriental", poblacion: "10.000", monumento: "Cueva Negra y Baños de Fortuna", desc: "Importante asentamiento romano vinculado a sus aguas termales.", foto: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Fuente Álamo", comarca: "Campo de Cartagena", poblacion: "17.000", monumento: "Iglesia de San Agustín", desc: "Centro neurálgico del Campo de Cartagena, de gran tradición agrícola y ganadera.", foto: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Jumilla", comarca: "Altiplano", poblacion: "26.000", monumento: "Castillo de Jumilla", desc: "Famosa internacionalmente por sus vinos con D.O. y su impresionante castillo.", foto: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Librilla", comarca: "Bajo Guadalentín", poblacion: "5.300", monumento: "El Barranco del Infierno", desc: "Municipio cortado por la mitad por un impresionante barranco.", foto: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Lorca", comarca: "Alto Guadalentín", poblacion: "97.000", monumento: "Castillo (Fortaleza del Sol)", desc: "La Ciudad del Sol. Posee un patrimonio barroco inmenso y una espectacular Semana Santa.", foto: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Lorquí", comarca: "Vega Media", poblacion: "7.500", monumento: "Iglesia de Santiago Apóstol", desc: "Guarda obras maestras del escultor Francisco Salzillo.", foto: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Mazarrón", comarca: "Bajo Guadalentín", poblacion: "33.000", monumento: "Las Gredas de Bolnuevo", desc: "Importante pasado minero y kilómetros de playas en el Mediterráneo.", foto: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Molina de Segura", comarca: "Vega Media", poblacion: "74.000", monumento: "Iglesia de Ntra. Sra. de la Asunción", desc: "Potente núcleo industrial, especialmente en el sector conservero.", foto: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Moratalla", comarca: "Noroeste", poblacion: "7.700", monumento: "Castillo y Arte Rupestre", desc: "Tierra de tambores, con un enorme patrimonio natural y bosque mediterráneo.", foto: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Mula", comarca: "Río Mula", poblacion: "17.000", monumento: "Castillo de los Vélez", desc: "Conocida por La Noche de los Tambores y su espectacular castillo renacentista.", foto: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Murcia", comarca: "Huerta de Murcia", poblacion: "460.000", monumento: "Catedral de Santa María", desc: "La capital. Ciudad vibrante que mezcla barroco, modernidad y la esencia de la Huerta.", foto: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Ojós", comarca: "Valle de Ricote", poblacion: "500", monumento: "Estrecho del Solvente", desc: "El municipio más pequeño de la región, un rincón morisco detenido en el tiempo.", foto: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Pliego", comarca: "Río Mula", poblacion: "3.900", monumento: "Calle del Agua", desc: "Pueblo agrícola envuelto por las faldas de Sierra Espuña.", foto: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Puerto Lumbreras", comarca: "Alto Guadalentín", poblacion: "16.000", monumento: "Castillo de Nogalte y Casas Cueva", desc: "Famoso por su conjunto de casas cueva excavadas en el cerro del castillo.", foto: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Ricote", comarca: "Valle de Ricote", poblacion: "1.200", monumento: "Palacio de los Llamas", desc: "Da nombre al espectacular Valle, último reducto morisco de la península.", foto: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "San Javier", comarca: "Mar Menor", poblacion: "34.000", monumento: "Academia General del Aire", desc: "Cuna de la aviación militar española y sede del famoso Festival de Jazz.", foto: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "San Pedro del Pinatar", comarca: "Mar Menor", poblacion: "26.000", monumento: "Salinas y Arenales", desc: "Paraíso natural donde conviven flamencos, baños de lodo y los dos mares.", foto: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Santomera", comarca: "Huerta de Murcia", poblacion: "16.000", monumento: "Embalse de Santomera", desc: "El 'Limonar de Europa', famoso por su extensa producción de cítricos.", foto: "https://images.unsplash.com/photo-1522748950216-653c07659da4?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Torre-Pacheco", comarca: "Campo de Cartagena", poblacion: "38.000", monumento: "Cabezo Gordo (Sima de las Palomas)", desc: "Gran motor agrícola e importante yacimiento de restos neandertales.", foto: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Las Torres de Cotillas", comarca: "Vega Media", poblacion: "22.000", monumento: "Ermita de la Cruz", desc: "Pueblo de gran tradición huertana e industrial en constante crecimiento.", foto: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Totana", comarca: "Bajo Guadalentín", poblacion: "32.000", monumento: "Santuario de La Santa (Sierra Espuña)", desc: "Famosa por su alfarería tradicional y su ubicación privilegiada junto a Sierra Espuña.", foto: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Ulea", comarca: "Valle de Ricote", poblacion: "800", monumento: "El Gurugú y Baños", desc: "Un vergel rodeado de montañas en el corazón del río Segura.", foto: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "La Unión", comarca: "Campo de Cartagena", poblacion: "20.000", monumento: "Antiguo Mercado Público", desc: "Sede del Festival del Cante de las Minas. Un museo minero a cielo abierto.", foto: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Villanueva del Río Segura", comarca: "Valle de Ricote", poblacion: "3.200", monumento: "Asilo Hospital Santa Isabel", desc: "La puerta de entrada al frondoso y pintoresco Valle de Ricote.", foto: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" },
-            { nombre: "Yecla", comarca: "Altiplano", poblacion: "35.000", monumento: "Santuario del Castillo", desc: "Tierra de muebles y vino, presidida por su emblemático santuario en la montaña.", foto: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" }
-        ];
-
-        // 2. RENDERIZAR MUNICIPIOS EN EL GRID
-        const grid = document.getElementById('municipiosGrid');
-        const searchInput = document.getElementById('searchInput');
-
-        function renderMunicipios(lista) {
-            grid.innerHTML = '';
-            lista.forEach(m => {
-                const card = document.createElement('div');
-                card.className = 'municipio-card';
-                card.innerHTML = `
-                    <div class="municipio-img-container">
-                        <img src="${m.foto}" alt="${m.nombre}" class="municipio-img" loading="lazy">
-                    </div>
-                    <div class="municipio-info">
-                        <div class="municipio-name">${m.nombre}</div>
-                        <div class="municipio-comarca">${m.comarca}</div>
-                    </div>
-                `;
-                card.addEventListener('click', () => openModal(m));
-                grid.appendChild(card);
-            });
-        }
-
-        // Filtrado en tiempo real
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            const filtered = municipiosData.filter(m => 
-                m.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(query) ||
-                m.comarca.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(query)
-            );
-            renderMunicipios(filtered);
-        });
-
-        // 3. LÓGICA DEL MODAL
-        const modal = document.getElementById('municipioModal');
-        const closeModalBtn = document.getElementById('closeModal');
-        
-        const modalImg = document.getElementById('modalImg');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalComarca = document.getElementById('modalComarca');
-        const modalPoblacion = document.getElementById('modalPoblacion');
-        const modalMonumento = document.getElementById('modalMonumento');
-        const modalDesc = document.getElementById('modalDesc');
-
-        function openModal(m) {
-            modalImg.src = m.foto;
-            modalImg.alt = m.nombre;
-            modalTitle.textContent = m.nombre;
-            modalComarca.textContent = m.comarca;
-            modalPoblacion.textContent = m.poblacion;
-            modalMonumento.textContent = m.monumento;
-            modalDesc.textContent = m.desc;
-            modal.classList.add('active');
-        }
-
-        function closeModal() {
-            modal.classList.remove('active');
-        }
-
-        closeModalBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-
-        // 4. MODO OSCURO / CLARO
         const themeToggle = document.getElementById('themeToggle');
         const rootHtml = document.documentElement;
 
@@ -817,34 +552,6 @@
                 themeToggle.innerHTML = '🌙 Modo Oscuro';
             }
         });
-
-        // 5. MOCK API DE TRÁNSITO (MOOVIT DATA)
-        const transitBoard = document.getElementById('transitBoard');
-        const busRoutesData = [
-            { linea: "Línea 39", destino: "Espinardo - Murcia Centro", tiempo: "3 min" },
-            { linea: "Línea 44", destino: "Sangonera la Seca - Murcia", tiempo: "7 min" },
-            { linea: "Línea 1", destino: "Cartagena - Cabo de Palos", tiempo: "12 min" },
-            { linea: "Línea Interurbana BUS-02", destino: "Alcantarilla - Murcia", tiempo: "15 min" },
-            { linea: "Línea 70", destino: "Santo Ángel - Murcia", tiempo: "19 min" }
-        ];
-
-        function loadTransitData() {
-            transitBoard.innerHTML = '';
-            busRoutesData.forEach(bus => {
-                const div = document.createElement('div');
-                div.className = 'bus-route';
-                div.innerHTML = `
-                    <span class="bus-time">${bus.tiempo}</span>
-                    <strong>${bus.linea}</strong>
-                    <span>${bus.destino}</span>
-                `;
-                transitBoard.appendChild(div);
-            });
-        }
-
-        // Inicializar app cargando los 45 municipios y el tránsito
-        renderMunicipios(municipiosData);
-        loadTransitData();
     </script>
 </body>
 </html>
